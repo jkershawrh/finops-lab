@@ -1,0 +1,3 @@
+apiVersion: v2
+name: token-cost
+version: 0.1.0

@@ -1,0 +1,18 @@
+apiVersion: v2
+name: finops-lab
+description: Finops Lab — Compose token-cost value-evidence into a governed finops pipeline on OpenShift.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: praxis-lab factory
+    url: https://github.com/jkershawrh/praxis-lab
+keywords: [finops, openshift-ai, quickstart]
+dependencies:
+  - name: token-cost
+    version: 0.1.0
+    repository: file://../token-cost-quickstart/chart
+  - name: value-evidence
+    version: 0.1.0
+    repository: file://../value-evidence-quickstart/chart
+

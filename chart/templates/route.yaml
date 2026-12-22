@@ -1,0 +1,25 @@
+{{- if .Values.route.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "finops-lab.fullname" . }}
+spec:
+  to:
+    kind: Service
+    name: {{ include "finops-lab.fullname" . }}-{{ index .Values "token-cost" | default "router" }}
+  tls:
+    termination: {{ .Values.route.tls.termination }}
+{{- end }}
+{{- if .Values.routeFrontend.enabled }}
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "finops-lab.fullname" . }}-frontend
+spec:
+  to:
+    kind: Service
+    name: {{ include "finops-lab.fullname" . }}-frontend
+  tls:
+    termination: {{ .Values.routeFrontend.tls.termination }}
+{{- end }}
