@@ -1,0 +1,5 @@
+name: finops-lab
+title: FinOps Lab
+version: 1.0.0
+nav:
+- modules/ROOT/nav.adoc
